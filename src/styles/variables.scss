@@ -1,0 +1,46 @@
+// Palette de couleurs Luxe
+$color-bg: #e0e0e0;
+$color-text: #1a1a1a;
+$color-gold: #b38f00; // Un doré plus foncé pour le contraste sur fond clair
+$color-gold-light: #d4af37;
+$color-glass: rgba(255, 255, 255, 0.4); // Plus opaque pour le thème clair
+$color-glass-border: rgba(255, 255, 255, 0.6);
+
+// Typographie
+$font-heading: 'Cinzel', serif;
+$font-body: 'Montserrat', sans-serif;
+
+// Transitions
+$transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+// Mixins
+@mixin glass-panel {
+  background: rgba(255, 255, 255, 0.25); // Plus translucide
+  backdrop-filter: blur(20px) saturate(180%); // Effet "Givré" premium
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.1),
+    inset 0 0 20px rgba(255, 255, 255, 0.5); // Reflet interne
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin gold-text {
+  background: linear-gradient(to right, $color-gold, $color-gold-light, $color-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
